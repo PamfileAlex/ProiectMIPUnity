@@ -38,19 +38,25 @@ public class PlayerMovement : MonoBehaviour
         if (Input.GetButtonDown("Jump") && isGrounded)
         {
             velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
+            Debug.Log("Single jump is active");
         }
         else if (Input.GetButtonDown("Jump") && doubleJump && !activeDoubleJump)
         {
             velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
             activeDoubleJump = true;
+            Debug.Log("Double jump is active");
         }
 
         velocity.y += gravity * Time.deltaTime;
         controller.Move(velocity * Time.deltaTime);
     }
 
-    public void TouchedCube()
+    private void OnCollisionEnter(Collision collisionInfo)
     {
-        doubleJump = true;
+        if (collisionInfo.gameObject.name == "JumpPowerCube")
+        {
+            doubleJump = true;
+            Destroy(collisionInfo.gameObject);
+        }
     }
 }
