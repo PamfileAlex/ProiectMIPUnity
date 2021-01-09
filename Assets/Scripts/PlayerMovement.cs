@@ -14,6 +14,10 @@ public class PlayerMovement : MonoBehaviour
     public LayerMask groundMask;
     public bool doubleJump = false;
     public bool activeDoubleJump = false;
+    public bool doubleSpeed = false;
+
+    public float _pressTime;
+    public const float _pressTimeTollerance = 0.1f;
 
     Vector3 velocity;
     bool isGrounded;
@@ -47,6 +51,27 @@ public class PlayerMovement : MonoBehaviour
             Debug.Log("Double jump is active");
         }
 
+        if (Input.GetKey(KeyCode.LeftShift))
+        {
+            if (_pressTime < _pressTimeTollerance)
+            {
+                _pressTime += Time.deltaTime;
+            }
+            else if (doubleSpeed == true)
+            {
+                controller.Move(move * (speed * 1.5f) * Time.deltaTime);
+            }
+        }
+        else if (Input.GetKeyUp(KeyCode.LeftShift))
+        {
+            if (_pressTime < _pressTimeTollerance)
+            {
+                doubleSpeed = false;
+                controller.Move(move * speed * Time.deltaTime);
+            }
+            _pressTime = 0f;
+        }
+
         velocity.y += gravity * Time.deltaTime;
         controller.Move(velocity * Time.deltaTime);
     }
@@ -56,6 +81,11 @@ public class PlayerMovement : MonoBehaviour
         if (collisionInfo.gameObject.name == "JumpPowerCube")
         {
             doubleJump = true;
+            Destroy(collisionInfo.gameObject);
+        }
+        if (collisionInfo.gameObject.name == "SpeedPowerCube")
+        {
+            doubleSpeed = true;
             Destroy(collisionInfo.gameObject);
         }
     }
