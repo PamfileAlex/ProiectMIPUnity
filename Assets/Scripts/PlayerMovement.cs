@@ -32,6 +32,8 @@ public class PlayerMovement : MonoBehaviour
     private float timeToAppear = 2f;
     private float timeWhenDisappear;
 
+    public int targetsRemaining = 0;
+
     void Awake()
     {
         textObjectDoubleJump = GameObject.Find("DoubleJumpText").GetComponent<UnityEngine.UI.Text>();
@@ -58,6 +60,11 @@ public class PlayerMovement : MonoBehaviour
         textObjectDoubleDamage.enabled = true;
         timeWhenDisappear = Time.time + timeToAppear;
         textObjectDoubleDamage.CrossFadeAlpha(0.0f, 2f, false);
+    }
+
+    void Start()
+    {
+      
     }
 
     void Update()
@@ -127,23 +134,24 @@ public class PlayerMovement : MonoBehaviour
 
         velocity.y += gravity * Time.deltaTime;
         controller.Move(velocity * Time.deltaTime);
+
     }
 
     private void OnCollisionEnter(Collision collisionInfo)
     {
-        if (collisionInfo.gameObject.name == "JumpPowerCube")
+        if (collisionInfo.gameObject.tag == "JumpPowerUp")
         {
             doubleJump = true;
             EnableDoubleJumpText();
             Destroy(collisionInfo.gameObject);
         }
-        else if (collisionInfo.gameObject.name == "SpeedPowerCube")
+        else if (collisionInfo.gameObject.tag == "SpeedPowerUp")
         {
             doubleSpeed = true;
             EnableDoubleSpeedText();
             Destroy(collisionInfo.gameObject);
         }
-        else if (collisionInfo.gameObject.name == "GunPowerCube")
+        else if (collisionInfo.gameObject.tag == "GunPowerUp")
         {
             gunObject.UpdateDamage(updatedDamage);
             EnableDoubleDamageText();
