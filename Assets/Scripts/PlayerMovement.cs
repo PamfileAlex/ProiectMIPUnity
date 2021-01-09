@@ -18,7 +18,7 @@ public class PlayerMovement : MonoBehaviour
     public bool doubleSpeed = false;
 
     public Gun gunObject;
-    public float updatedDamage = 20f;
+    public float updatedDamage = 15f;
 
     public float _pressTime;
     public const float _pressTimeTollerance = 0.1f;

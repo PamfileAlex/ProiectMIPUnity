@@ -9,6 +9,8 @@ TagManager:
   - GunPowerUp
   - 1HealthObject
   - ObjectToBeMoved
+  - ObjectToBeMoved2
+  - 1HealthObject2
   layers:
   - Default
   - TransparentFX
