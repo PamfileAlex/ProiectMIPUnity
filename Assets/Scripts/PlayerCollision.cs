@@ -44,7 +44,7 @@ public class PlayerCollision : MonoBehaviour {
         }
         if (collisionInfo.collider.name == "Plane") {
             movement.enabled = false;
-            Debug.Log("PLANE");
+            FindObjectOfType<GameManager>().EndGame();
         }
     }
 
