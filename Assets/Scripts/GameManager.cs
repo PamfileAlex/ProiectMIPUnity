@@ -5,7 +5,9 @@ using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
+    public PlayerMovement movement;
     public float restartDelay = 1f;
+    public GameObject completeLevelUI;
 
     public void EndGame(){
         Debug.Log("Game Over");
@@ -14,5 +16,10 @@ public class GameManager : MonoBehaviour
 
     void Restart(){
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    public void CompleteLevel(){
+        movement.enabled = false;
+        completeLevelUI.SetActive(true);
     }
 }
