@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 public class GameManager : MonoBehaviour
 {
     public PlayerMovement movement;
-    public float restartDelay = 1f;
+    public float restartDelay = 0.5f;
     public GameObject completeLevelUI;
 
     public void EndGame(){
