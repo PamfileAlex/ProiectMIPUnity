@@ -11742,13 +11742,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 331162143}
-  m_LocalRotation: {x: 0.35543367, y: 0.6090984, z: -0.3516632, w: 0.6156291}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 8.005001, y: 0.74499893, z: 12.630001}
-  m_LocalScale: {x: 2, y: 5, z: 0.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 534852803}
   m_RootOrder: 1
-  m_LocalEulerAnglesHint: {x: 60.000004, y: 89.38901, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &331162145
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11793,7 +11793,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: f000f88f85881d046b500c29cdf05711, type: 2}
+  - {fileID: 2100000, guid: 1953c13ed24821b4c8d55a48ee8e0afb, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -13164,13 +13164,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 461291974}
-  m_LocalRotation: {x: -0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: -0.056, y: -0.16, z: -0.008}
+  m_LocalRotation: {x: -0.70687395, y: 0.018143503, z: 0.018143473, w: 0.7068741}
+  m_LocalPosition: {x: -0.055996887, y: -0.15999931, z: -0.00801545}
   m_LocalScale: {x: 1.4285713, y: 1.4285715, z: 1.4285715}
   m_Children: []
   m_Father: {fileID: 1605854445}
   m_RootOrder: 0
-  m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: -90.00001, y: 0, z: 2.9410002}
 --- !u!199 &461291976
 ParticleSystemRenderer:
   serializedVersion: 6
@@ -26130,13 +26130,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1103292212}
-  m_LocalRotation: {x: 0.5, y: -0, z: -0, w: 0.8660254}
+  m_LocalRotation: {x: -0, y: 0.4407146, z: -0, w: 0.8976474}
   m_LocalPosition: {x: 19.48, y: -7.1500006, z: 61.010002}
-  m_LocalScale: {x: 2, y: 5, z: 0.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 595859607}
   m_RootOrder: 1
-  m_LocalEulerAnglesHint: {x: 60, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 52.299004, z: 0}
 --- !u!114 &1103292214
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26181,7 +26181,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: f000f88f85881d046b500c29cdf05711, type: 2}
+  - {fileID: 2100000, guid: 1953c13ed24821b4c8d55a48ee8e0afb, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -39452,6 +39452,7 @@ GameObject:
   - component: {fileID: 1605854448}
   - component: {fileID: 1605854447}
   - component: {fileID: 1605854446}
+  - component: {fileID: 1605854449}
   m_Layer: 0
   m_Name: GunPowerCube
   m_TagString: GunPowerUp
@@ -39466,14 +39467,14 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1605854444}
-  m_LocalRotation: {x: -0, y: 0.26784372, z: -0, w: -0.96346235}
+  m_LocalRotation: {x: -0, y: 0.42819995, z: -0, w: -0.903684}
   m_LocalPosition: {x: 39.380894, y: -3.8500004, z: 19.258251}
   m_LocalScale: {x: 0.34999996, y: 0.35, z: 0.34999996}
   m_Children:
   - {fileID: 461291975}
   m_Father: {fileID: 1287168660}
   m_RootOrder: 2
-  m_LocalEulerAnglesHint: {x: 0, y: 328.928, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 309.293, z: 0}
 --- !u!65 &1605854446
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -39534,6 +39535,21 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1605854444}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1605854449
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1605854444}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11acc6b99faee8a44bd574cede330ecd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxY: 0.5
+  minY: -0.5
+  pos: 0.01
 --- !u!1 &1616921062
 GameObject:
   m_ObjectHideFlags: 0
@@ -39546,6 +39562,7 @@ GameObject:
   - component: {fileID: 1616921065}
   - component: {fileID: 1616921064}
   - component: {fileID: 1616921063}
+  - component: {fileID: 1616921067}
   m_Layer: 0
   m_Name: JumpPowerCube
   m_TagString: JumpPowerUp
@@ -39628,6 +39645,21 @@ Transform:
   m_Father: {fileID: 1287168660}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
+--- !u!114 &1616921067
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1616921062}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11acc6b99faee8a44bd574cede330ecd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxY: 0.5
+  minY: -0.5
+  pos: 0.01
 --- !u!1 &1622423592
 GameObject:
   m_ObjectHideFlags: 0
@@ -41854,6 +41886,7 @@ GameObject:
   - component: {fileID: 1867497915}
   - component: {fileID: 1867497914}
   - component: {fileID: 1867497913}
+  - component: {fileID: 1867497916}
   m_Layer: 0
   m_Name: SpeedPowerCube
   m_TagString: SpeedPowerUp
@@ -41936,6 +41969,21 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1867497911}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1867497916
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1867497911}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11acc6b99faee8a44bd574cede330ecd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxY: 0.5
+  minY: -0.5
+  pos: 0.01
 --- !u!1 &1884204857
 GameObject:
   m_ObjectHideFlags: 0
