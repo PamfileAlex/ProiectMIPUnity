@@ -620,19 +620,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   controller: {fileID: 69367899}
-  speed: 12
-  gravity: -29.43
-  jumpHeight: 3
-  groundCheck: {fileID: 343273608}
-  groundDistance: 0.4
   groundMask:
     serializedVersion: 2
     m_Bits: 256
+  groundCheck: {fileID: 343273608}
+  speed: 12
+  gravity: -29.43
+  jumpHeight: 3
+  groundDistance: 0.4
   doubleJump: 0
   activeDoubleJump: 0
   doubleSpeed: 0
   _pressTime: 0
-  targetsRemaining: 0
 --- !u!143 &69367899
 CharacterController:
   m_ObjectHideFlags: 0
@@ -39466,6 +39465,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   movement: {fileID: 69367898}
+  mouseLook: {fileID: 963194229}
   restartDelay: 1
   completeLevelUI: {fileID: 1450004603}
 --- !u!4 &1571853313

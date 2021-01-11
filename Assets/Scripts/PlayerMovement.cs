@@ -2,15 +2,17 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class PlayerMovement : MonoBehaviour
-{
+public class PlayerMovement : MonoBehaviour {
+
     public CharacterController controller;
+    public LayerMask groundMask;
+    public Transform groundCheck;
+
     public float speed = 12f;
     public float gravity = -9.81f;
     public float jumpHeight = 3f;
-    public Transform groundCheck;
     public float groundDistance = 0.4f;
-    public LayerMask groundMask;
+
     public bool doubleJump = false;
     public bool activeDoubleJump = false;
     public bool doubleSpeed = false;
@@ -21,19 +23,11 @@ public class PlayerMovement : MonoBehaviour
     Vector3 velocity;
     bool isGrounded;
 
-    public int targetsRemaining = 0;
 
-    void Start()
-    {
-      
-    }
-
-    void Update()
-    {
+    void Update() {
         isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundMask);
 
-        if (isGrounded && velocity.y < 0)
-        {
+        if (isGrounded && velocity.y < 0) {
             velocity.y = -2f;
             activeDoubleJump = false;
         }
@@ -42,36 +36,26 @@ public class PlayerMovement : MonoBehaviour
         float z = Input.GetAxis("Vertical");
 
         Vector3 move = transform.right * x + transform.forward * z;
-
         controller.Move(move * speed * Time.deltaTime);
 
-        if (Input.GetButtonDown("Jump") && isGrounded)
-        {
+        if (Input.GetButtonDown("Jump") && isGrounded) {
             velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
-            Debug.Log("Single jump is active");
         }
-        else if (Input.GetButtonDown("Jump") && doubleJump && !activeDoubleJump)
-        {
+        else if (Input.GetButtonDown("Jump") && doubleJump && !activeDoubleJump) {
             velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
             activeDoubleJump = true;
-            Debug.Log("Double jump is active");
         }
 
-        if (Input.GetKey(KeyCode.LeftShift))
-        {
-            if (_pressTime < _pressTimeTollerance)
-            {
+        if (Input.GetKey(KeyCode.LeftShift)) {
+            if (_pressTime < _pressTimeTollerance) {
                 _pressTime += Time.deltaTime;
             }
-            else if (doubleSpeed == true)
-            {
+            else if (doubleSpeed == true) {
                 controller.Move(move * (speed * 1.5f) * Time.deltaTime);
             }
         }
-        else if (Input.GetKeyUp(KeyCode.LeftShift))
-        {
-            if (_pressTime < _pressTimeTollerance)
-            {
+        else if (Input.GetKeyUp(KeyCode.LeftShift)) {
+            if (_pressTime < _pressTimeTollerance) {
                 doubleSpeed = false;
                 controller.Move(move * speed * Time.deltaTime);
             }
@@ -80,6 +64,5 @@ public class PlayerMovement : MonoBehaviour
 
         velocity.y += gravity * Time.deltaTime;
         controller.Move(velocity * Time.deltaTime);
-
     }
 }

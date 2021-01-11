@@ -1,10 +1,10 @@
 ﻿using UnityEngine;
 
-public class FinishGame : MonoBehaviour
-{
+public class FinishGame : MonoBehaviour {
+
     public GameManager gameManager;
 
-    void OnTriggerEnter(){
+    void OnTriggerEnter() {
         gameManager.CompleteLevel();
     }
 }

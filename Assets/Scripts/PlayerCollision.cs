@@ -2,7 +2,7 @@
 using UnityEngine.UI;
 
 public class PlayerCollision : MonoBehaviour {
-    
+
     public PlayerMovement movement;
     public MouseLook mouseLook;
     public Gun gunObject;
@@ -20,7 +20,7 @@ public class PlayerCollision : MonoBehaviour {
         if (PowerUpText.enabled && (Time.time >= timeWhenDisappear)) {
             PowerUpText.enabled = false;
             PowerUpText.CrossFadeAlpha(1f, 0f, false);
-         }
+        }
 
     }
 

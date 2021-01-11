@@ -1,7 +1,6 @@
 ﻿using UnityEngine;
 
-public class Gun : MonoBehaviour
-{
+public class Gun : MonoBehaviour {
 
     public float damage = 10f;
     public float range = 100f;
@@ -10,24 +9,19 @@ public class Gun : MonoBehaviour
     public ParticleSystem muzzleFlash;
     public GameObject impactEffect;
 
-    void Update()
-    {
-        if (Input.GetButtonDown("Fire1"))
-        {
+    void Update() {
+        if (Input.GetButtonDown("Fire1")) {
             Shoot();
         }
     }
 
-    void Shoot()
-    {
+    void Shoot() {
         muzzleFlash.Play();
         RaycastHit hitInfo;
-        if (Physics.Raycast(fpsCam.transform.position, fpsCam.transform.forward, out hitInfo, range))
-        {
+        if (Physics.Raycast(fpsCam.transform.position, fpsCam.transform.forward, out hitInfo, range)) {
             Debug.Log(hitInfo.transform.name);
             Target target = hitInfo.transform.GetComponent<Target>();
-            if (target != null)
-            {
+            if (target != null) {
                 target.TakeDamage(damage);
             }
 
@@ -36,8 +30,7 @@ public class Gun : MonoBehaviour
         }
     }
 
-    public void UpdateDamage(float updatedDamage)
-    {
+    public void UpdateDamage(float updatedDamage) {
         damage = updatedDamage;
     }
 }

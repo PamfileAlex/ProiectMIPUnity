@@ -1,37 +1,28 @@
 ﻿using UnityEngine;
 
-public class Target : MonoBehaviour
-{
+public class Target : MonoBehaviour {
 
     public float health = 100f;
 
-    public void TakeDamage(float amount)
-    {
+    public void TakeDamage(float amount) {
         health -= amount;
-        if (health <= 0f)
-        {
+        if (health <= 0f) {
             Die();
         }
     }
 
-    void Die()
-    {
-        if (gameObject.tag == "1HealthObject")
-        {
-            var objectsToBeMoved = GameObject.FindGameObjectsWithTag("ObjectToBeMoved");
-            foreach (var objectToBeMoved in objectsToBeMoved)
-            {
-                objectToBeMoved.transform.Translate(0, 45f, 0);
-            }
-        }
-        if (gameObject.tag == "1HealthObject2")
-        {
-            var objectsToBeMoved = GameObject.FindGameObjectsWithTag("ObjectToBeMoved2");
-            foreach (var objectToBeMoved in objectsToBeMoved)
-            {
-                objectToBeMoved.transform.Translate(0, -20f, 0);
-            }
-        }
+    void Die() {
+        MoveObject("1HealthObject", "ObjectToBeMoved", 45f);
+        MoveObject("1HealthObject2", "ObjectToBeMoved2", -20f);
         Destroy(gameObject);
+    }
+
+    void MoveObject(string tag, string objectTag, float move) {
+        if (gameObject.tag == tag) {
+            var objectsToBeMoved = GameObject.FindGameObjectsWithTag(objectTag);
+            foreach (var objectToBeMoved in objectsToBeMoved) {
+                objectToBeMoved.transform.Translate(0, move, 0);
+            }
+        }
     }
 }
