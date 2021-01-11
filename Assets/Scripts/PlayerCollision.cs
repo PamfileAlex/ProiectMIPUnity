@@ -4,6 +4,7 @@ using UnityEngine.UI;
 public class PlayerCollision : MonoBehaviour {
     
     public PlayerMovement movement;
+    public MouseLook mouseLook;
     public Gun gunObject;
     public float updatedDamage = 15f;
 
@@ -44,12 +45,12 @@ public class PlayerCollision : MonoBehaviour {
         }
         if (collisionInfo.collider.name == "Plane") {
             movement.enabled = false;
+            mouseLook.enabled = false;
             FindObjectOfType<GameManager>().EndGame();
         }
     }
 
-    public void EnablePowerUpText()
-    {
+    public void EnablePowerUpText() {
         PowerUpText.enabled = true;
         timeWhenDisappear = Time.time + timeToAppear;
         PowerUpText.CrossFadeAlpha(0.0f, 2f, false);
